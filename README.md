@@ -19,6 +19,18 @@ stockouts. The checks were better targeted, but most problems went unseen.
 Of 3,948,454 eligible store-product-days, 889,977 had an afternoon stockout.
 These are historical benchmarks. The separate evaluation split is untouched.
 
+## How much could a better ranking improve recall?
+
+Even knowing the afternoon outcomes in advance, a manager could identify at
+most **356,057 of 889,977 stockouts (40.01%)**. On 57,002 store-days more
+than five eligible products ran out. The five-check limit alone leaves
+533,920 events out of reach. The remaining 224,255 misses are the most
+a better ranking could address at this capacity.
+
+The [capacity query](sql/capacity.sql) applies the limit separately to each
+store and date. [Store 86 on 5 May](sql/store_day.sql) illustrates why the
+fifth pick can matter. Two products tied, and only one later ran out.
+
 ## How the comparison works
 
 - Make one list per store per day. Only consider products marked available
@@ -89,6 +101,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts/fetch_train.py
 .\.venv\Scripts\python.exe scripts/query.py sql/audit.sql
 .\.venv\Scripts\python.exe scripts/query.py sql/baseline.sql
+.\.venv\Scripts\python.exe scripts/query.py sql/store_day.sql
+.\.venv\Scripts\python.exe scripts/query.py sql/capacity.sql
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
