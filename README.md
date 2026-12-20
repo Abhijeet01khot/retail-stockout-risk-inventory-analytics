@@ -91,6 +91,12 @@ on every row. This checks the hour alignment: DuckDB counts list positions
 from one, so the 6 am flag is in position seven. Hourly sales summed to
 daily sales within 0.000001 normalized units on all rows.
 
+## Read the SQL
+
+[Follow one store through the queries](docs/sql-walkthrough.md). The guide
+pairs each SQL line with its purpose, explains the test data and includes
+a three-check scenario you can run yourself.
+
 ## Reproduce the results
 
 Run from the repository root. Tested with Python 3.14 on Windows.
