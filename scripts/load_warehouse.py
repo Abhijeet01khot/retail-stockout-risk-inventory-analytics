@@ -1,5 +1,6 @@
 """Load the immutable FreshRetailNet training snapshot into PostgreSQL."""
 
+from decimal import Decimal
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -57,6 +58,24 @@ def check_snapshot(db):
         raise ValueError("Sales or stockout hours differ from the source")
 
 
+def check_benchmark(db):
+    # Recompute the independent Phase 4 results directly from the Parquet file.
+    expected = {}
+    with duckdb.connect() as source:
+        source.read_parquet(str(TRAIN)).create_view("train")
+        for name in ("baseline.sql", "capacity.sql"):
+            result = source.sql((SQL.parent / name).read_text(encoding="utf-8"))
+            (row,) = result.fetchall()
+            expected.update(zip(result.columns, row, strict=True))
+
+    cursor = db.execute("SELECT * FROM reporting.benchmark")
+    for field, actual in zip(cursor.description, cursor.fetchone(), strict=True):
+        reference = round(Decimal(str(expected[field.name])), 2)
+        if actual != reference:
+            raise ValueError(f"{field.name}: PostgreSQL {actual}, DuckDB {reference}")
+        print(f"{field.name:28} {actual}")
+
+
 def main():
     verify(TRAIN)
     with connect() as db:
@@ -71,6 +90,8 @@ def main():
         else:
             print("Snapshot already loaded. Checking existing tables.")
         check_snapshot(db)
+        execute(db, "04_reporting.sql")
+        check_benchmark(db)
     print("Warehouse verified and committed.")
 
 
