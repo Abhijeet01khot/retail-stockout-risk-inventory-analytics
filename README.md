@@ -91,6 +91,14 @@ on every row. This checks the hour alignment: DuckDB counts list positions
 from one, so the 6 am flag is in position seven. Hourly sales summed to
 daily sales within 0.000001 normalized units on all rows.
 
+## PostgreSQL warehouse
+
+The [warehouse walkthrough](docs/postgresql-warehouse.md) covers setup,
+the model, each SQL statement and the measured results for product 385.
+PostgreSQL stores 4.5 million product-days and 80,820 store-day weather
+observations. A view exposes hourly sales without storing 108 million
+additional rows. The loader checks all 13 benchmark fields against DuckDB.
+
 ## Read the SQL
 
 [Follow one store through the queries](docs/sql-walkthrough.md). The guide
