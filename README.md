@@ -3,8 +3,21 @@
 **Which five products should a grocery store check at noon?**
 
 A manager has time for five inventory checks before the afternoon rush.
-Would checking recent bestsellers catch more stockouts than checking items
-that often ran out in the past?
+How often would checking morning bestsellers flag an afternoon stockout?
+Would the same number of random checks do just as well?
+
+On the training split, **checking morning bestsellers identified 32.67
+afternoon stockouts per 100 checks**, compared with 22.08 expected from
+random checks. Even so, the five picks covered only 14.81% of all eligible
+stockouts. The checks were better targeted, but most problems went unseen.
+
+| Noon strategy | Checks | Hits | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: |
+| Morning bestsellers | 403,471 | 131,802 | 32.67% | 14.81% |
+| Uniform random selection (expected) | 403,471 | 89,086.34 | 22.08% | 10.01% |
+
+Of 3,948,454 eligible store-product-days, 889,977 had an afternoon stockout.
+These are historical benchmarks. The separate evaluation split is untouched.
 
 ## How the comparison works
 
@@ -21,6 +34,31 @@ that often ran out in the past?
 Five checks and the six-hour window are operating assumptions for this case
 study. Historical results can show which alerts would have identified a
 problem. Measuring prevented stockouts would require a store trial.
+
+## A first benchmark
+
+The [SQL query](sql/baseline.sql) ranks eligible products within each store
+and date by sales from 6 am to noon, breaking ties by product ID. The last
+completed hour (11 am to noon) stands in for availability at decision time.
+The outcome covers hours starting at 12, 13, 14, 15, 16 and 17.
+
+For comparison, suppose a store has 20 eligible products and four run out.
+Choosing five uniformly at random gives each product a 5/20 chance of being
+checked. The expected number of hits is 4 × 5/20 = 1. We add these expected
+hits across store-days instead of relying on one lucky random draw.
+
+The [worked test](tests/test_baseline.py) covers a small store, a stockout
+lasting several hours and a sales spike after the cutoff.
+
+### Does the tie-break matter?
+
+On 31,221 of 80,785 store-days with eligible products, fifth and sixth
+place had the same morning sales. We round totals to six decimal places
+to avoid breaking ties on floating-point noise. In the SQL window, changing
+`ORDER BY morning_sales DESC, product_id` to
+`ORDER BY morning_sales DESC, product_id DESC` raised precision from
+32.67% to 32.99%. The comparison with random selection holds either way.
+The main result keeps the original ascending order.
 
 ## Data
 
@@ -41,7 +79,7 @@ on every row. This checks the hour alignment: DuckDB counts list positions
 from one, so the 6 am flag is in position seven. Hourly sales summed to
 daily sales within 0.000001 normalized units on all rows.
 
-## Reproduce the audit
+## Reproduce the results
 
 Run from the repository root. Tested with Python 3.14 on Windows.
 
@@ -50,6 +88,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts/fetch_train.py
 .\.venv\Scripts\python.exe scripts/query.py sql/audit.sql
+.\.venv\Scripts\python.exe scripts/query.py sql/baseline.sql
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 The [downloader](scripts/fetch_train.py) verifies the publisher's SHA-256
