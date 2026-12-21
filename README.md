@@ -39,6 +39,15 @@ later. The [operations brief](reports/phase6/README.md) shows the hourly
 pattern, priority stores and a proposed pilot. The [SQL walkthrough](docs/stockout-diagnostics.md)
 explains the denominators, same-product store comparisons and promotion matching.
 
+## How much demand might be hidden?
+
+On 1,383,679 masked in-stock hours, the validation-selected weekday estimate
+reduced **store-day WAPE from 35.19% to 18.71%** against the recorded mean.
+Hourly error remained high, and LightGBM won the later test window.
+The [demand study](reports/phase7/README.md) distinguishes measurable forecast
+errors from scenarios for real stockouts. The [Python guide](docs/hidden-demand.md)
+starts with one store, three observations and a hand calculation.
+
 ## How the comparison works
 
 - Make one list per store per day. Only consider products marked available
