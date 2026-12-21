@@ -2,9 +2,16 @@
 
 **Which five products should a grocery store check at noon?**
 
-A manager has time for five inventory checks before the afternoon rush.
-How often would checking morning bestsellers flag an afternoon stockout?
-Would the same number of random checks do just as well?
+On a later week of data, **LightGBM identified 14,187 afternoon stockouts
+in 31,382 checks**. That is 3,427 more hits than the strongest simple rule
+at the same workload. Precision was 45.21% and recall was 22.39%. The
+experiment measures identification. A store trial would be needed to measure prevention.
+
+![Weekly precision comparison](reports/phase8/precision.png)
+
+[Read the backtest](reports/phase8/README.md) · [Follow the Python](docs/stockout-modeling.md) · [Review the selection protocol](docs/noon-protocol.md)
+
+## Original training benchmark
 
 On the training split, **checking morning bestsellers identified 32.67
 afternoon stockouts per 100 checks**, compared with 22.08 expected from
@@ -17,7 +24,7 @@ stockouts. The checks were better targeted, but most problems went unseen.
 | Uniform random selection (expected) | 403,471 | 89,086.34 | 22.08% | 10.01% |
 
 Of 3,948,454 eligible store-product-days, 889,977 had an afternoon stockout.
-These are historical benchmarks. The separate evaluation split is untouched.
+These are historical benchmarks. Phase 8 uses the separate evaluation split.
 
 ## How much could a better ranking improve recall?
 
@@ -104,7 +111,7 @@ every day from 28 March to 25 June 2024 (90 days). There were no duplicate
 keys or incomplete hourly lists.
 
 The sum of stockout flags from 6 am to 10 pm matched the supplier's count
-on every row. This checks the hour alignment: DuckDB counts list positions
+on every row. This checks the hour alignment. DuckDB counts list positions
 from one, so the 6 am flag is in position seven. Hourly sales summed to
 daily sales within 0.000001 normalized units on all rows.
 
@@ -124,6 +131,10 @@ a three-check scenario you can run yourself.
 
 ## Reproduce the results
 
+For the [Phase 8 modeling and evaluation commands](docs/stockout-modeling.md#5-reproduce-the-study), use the same environment. The quick example runs with `python scripts/stockout_example.py` using the saved predictions.
+
+### Original SQL benchmark
+
 Run from the repository root. Tested with Python 3.14 on Windows.
 
 ```powershell
@@ -138,6 +149,5 @@ python -m venv .venv
 ```
 
 The [downloader](scripts/fetch_train.py) verifies the publisher's SHA-256
-before accepting the file, including on repeat runs. Only the training
-split is needed. [DuckDB SQL](sql/audit.sql) reads the Parquet file
+before accepting the file, including on repeat runs. The SQL benchmark needs only the training split. [DuckDB SQL](sql/audit.sql) reads the Parquet file
 directly, so you can inspect the input before setting up a database.

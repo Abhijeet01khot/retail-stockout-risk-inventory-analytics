@@ -16,7 +16,7 @@ For each day, hide in-stock sales at the hours when the same product in the same
 
 The weekday blend won validation. LightGBM then had lower store-day error on 12 of 14 test dates. We kept the original choice to avoid using the test window for model selection. The simple recorded mean had the lowest hourly absolute error but underpredicted volume substantially. Recheck the ranking across new dates before deployment.
 
-Store-day WAPE adds predictions and actuals within each store and day before calculating absolute error. It measures the masked subset only. The test period belongs to the training file and had previously appeared in descriptive analysis. The publisher's evaluation file remains unused.
+Store-day WAPE adds predictions and actuals within each store and day before calculating absolute error. It measures the masked subset only. The test period belongs to the training file and had previously appeared in descriptive analysis. Phase 7 used only the training split. The later [Phase 8 backtest](../phase8/README.md) used the publisher's evaluation file for stockout classification.
 
 ## What we could only estimate
 
