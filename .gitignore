@@ -9,3 +9,4 @@ data/raw/
 .vscode/
 .idea/
 Thumbs.db
+data/derived/
