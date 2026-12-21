@@ -31,6 +31,14 @@ The [capacity query](sql/capacity.sql) applies the limit separately to each
 store and date. [Store 86 on 5 May](sql/store_day.sql) illustrates why the
 fifth pick can matter. Two products tied, and only one later ran out.
 
+## When should a store investigate?
+
+Among items available the preceding hour, the largest share newly flagged
+out occurred at **5 pm (7.27%)**. Overall unavailability peaked four hours
+later. The [operations brief](reports/phase6/README.md) shows the hourly
+pattern, priority stores and a proposed pilot. The [SQL walkthrough](docs/stockout-diagnostics.md)
+explains the denominators, same-product store comparisons and promotion matching.
+
 ## How the comparison works
 
 - Make one list per store per day. Only consider products marked available
