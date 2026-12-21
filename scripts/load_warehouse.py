@@ -92,6 +92,9 @@ def main():
         check_snapshot(db)
         execute(db, "04_reporting.sql")
         check_benchmark(db)
+        execute(db, "06_availability.sql")
+        execute(db, "07_store_priority.sql")
+        execute(db, "08_promotions.sql")
     print("Warehouse verified and committed.")
 
 
