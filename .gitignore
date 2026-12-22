@@ -10,3 +10,8 @@ data/raw/
 .idea/
 Thumbs.db
 data/derived/
+
+# Power BI Desktop user state and local test builds
+**/.pbi/
+**/*.pbix.autorecovery
+tmp/powerbi/
