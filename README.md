@@ -1,5 +1,7 @@
 # StockSight
 
+[**Try the live simulator**](https://abhijeet01khot.github.io/retail-stockout-risk-inventory-analytics/) · [One-page case study](output/pdf/StockSight-Case-Study.pdf) · [Portfolio](https://abhijeet-khot-portfolio.vercel.app/projects/stocksight)
+
 **Which five products should a grocery store check at noon?**
 
 On a later week of data, **LightGBM identified 14,187 afternoon stockouts
@@ -10,6 +12,16 @@ experiment measures identification. A store trial would be needed to measure pre
 ![Weekly precision comparison](reports/phase8/precision.png)
 
 [Read the backtest](reports/phase8/README.md) · [Follow the Python](docs/stockout-modeling.md) · [Review the selection protocol](docs/noon-protocol.md)
+
+## Is a fifth check worth the time?
+
+A fifth slot per store identified 2,442 additional stockouts in 6,266 checks.
+At ₹5 per check and ₹60 contribution per successful intervention, staff would
+need to prevent **21.38% of those events** to cover the additional labor.
+These are illustrative costs. The simulation uses the historical rankings and
+lets you test how the assumptions change the decision.
+
+[Compare budgets](reports/phase9/README.md) · [Learn the Python](docs/inspection-budget.md) · [Inspect the SQL](sql/postgres/12_inspection_budget.sql)
 
 ## Original training benchmark
 
