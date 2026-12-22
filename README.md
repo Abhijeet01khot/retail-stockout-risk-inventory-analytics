@@ -1,6 +1,6 @@
 # StockSight
 
-[**Try the live simulator**](https://abhijeet01khot.github.io/retail-stockout-risk-inventory-analytics/) · [One-page case study](output/pdf/StockSight-Case-Study.pdf) · [Portfolio](https://abhijeet-khot-portfolio.vercel.app/projects/stocksight)
+[**Try the live simulator**](https://abhijeet01khot.github.io/retail-stockout-risk-inventory-analytics/) · [**Download Power BI**](https://raw.githubusercontent.com/Abhijeet01khot/retail-stockout-risk-inventory-analytics/main/powerbi/StockSight-Executive.pbix) · [One-page case study](output/pdf/StockSight-Case-Study.pdf) · [Portfolio](https://abhijeet-khot-portfolio.vercel.app/projects/stocksight)
 
 **Which five products should a grocery store check at noon?**
 
@@ -22,6 +22,15 @@ These are illustrative costs. The simulation uses the historical rankings and
 lets you test how the assumptions change the decision.
 
 [Compare budgets](reports/phase9/README.md) · [Learn the Python](docs/inspection-budget.md) · [Inspect the SQL](sql/postgres/12_inspection_budget.sql)
+
+## Explore the Power BI report
+
+[Open the dashboard guide](docs/power-bi.md) · [Editable project](powerbi) · [Report inputs](reports/phase10)
+
+Use the PBIX to compare cities, investigate hourly shelf availability, review
+demand estimates and test the inspection budget. It includes the aggregate data
+and opens offline in Power BI Desktop. The browser simulator above lets you
+explore the budget without installing Desktop.
 
 ## Original training benchmark
 
