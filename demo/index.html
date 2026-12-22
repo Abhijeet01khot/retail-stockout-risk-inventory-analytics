@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockSight | Inventory check simulator</title>
+<meta name="description" content="Explore how staff time, stockout risk and intervention success change a grocery store's inspection budget. An analysis by Abhijeet Khot.">
+<link rel="stylesheet" href="style.css">
+<script src="capacity.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <strong><i aria-hidden="true"></i>StockSight</strong>
+  <nav><a href="https://abhijeet-khot-portfolio.vercel.app/projects/stocksight">Portfolio</a><a href="https://github.com/Abhijeet01khot/retail-stockout-risk-inventory-analytics">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div class="tag">Inventory planning &nbsp; / &nbsp; Historical simulation</div>
+    <h1>How many products should staff check at noon?</h1>
+    <p>Replay one week across 898 stores. See when an extra check costs more than it could recover.</p>
+  </div>
+  <div class="board">
+    <form id="controls">
+      <div class="title"><h2>Set a scenario</h2><button type="reset">Reset</button></div>
+      <fieldset><legend>Rank products by</legend>
+        <div class="toggle"><label><input type="radio" name="method" value="lightgbm" checked>LightGBM</label><label><input type="radio" name="method" value="history">28-day history</label></div>
+      </fieldset>
+      <label for="limit">Daily checks per store <output id="n"></output></label>
+      <input type="range" id="limit" min="0" max="10" value="5">
+      <div class="bounds"><span>0</span><span>10</span></div>
+      <h3>Business assumptions</h3>
+      <label for="success">Successful interventions <output id="s"></output></label>
+      <input type="range" id="success" min="0" max="100" value="20">
+      <label for="margin">Contribution per success <output id="m"></output></label>
+      <input type="range" id="margin" min="0" max="200" step="5" value="60">
+      <label for="cost">Labor per check <output id="c"></output></label>
+      <input type="range" id="cost" min="1" max="20" value="5">
+      <p>Each check takes two minutes. Rupee values and success rates are hypothetical.</p>
+    </form>
+    <section class="result" aria-label="Weekly results">
+      <div class="title"><span class="tag">Modeled weekly net</span><small>26 Jun to 2 Jul 2024</small></div>
+      <div aria-live="polite"><div id="net"></div><p id="delta"></p></div>
+      <dl><div><dt>Checks</dt><dd id="checks"></dd></div><div><dt>Stockouts found</dt><dd id="hits"></dd></div><div><dt>Staff hours</dt><dd id="hours"></dd></div></dl>
+      <div class="title"><h2>Net by daily check limit</h2><span class="legend">Selected</span></div>
+      <div id="plot" aria-label="Choose a limit to inspect its modeled net"></div>
+      <div class="tip"><span id="pick"></span> <button type="button" id="apply">Use limit</button></div>
+      <p id="marginal"></p>
+    </section>
+  </div>
+  <section class="explain">
+    <div><h2>From a ranking to a decision</h2>
+    <p>Every morning, each store gets a list of available products ranked by stockout risk. A hit means a selected product ran out between noon and 6 pm. Spare checks stay in that store.</p>
+    <p id="quality"></p></div>
+    <div><h2>What the money means</h2>
+    <p id="math"></p>
+    <p>We chose a limit on June 5 to 25 and replayed it on the following week. Actual prevention and savings would require a store trial.</p></div>
+  </section>
+  <details><summary>Compare all 11 limits and download results</summary>
+    <div class="scroll"><table><thead><tr><th>Limit</th><th>Checks</th><th>Hits</th><th>Precision</th><th>Recall</th><th>Net (₹)</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <button id="download">Download scenario CSV</button>
+  </details>
+</main>
+<footer class="wrap"><div>Abhijeet Khot &nbsp; / &nbsp; Data adapted from <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K">FreshRetailNet-50K</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+<div><a href="https://github.com/Abhijeet01khot/retail-stockout-risk-inventory-analytics/blob/main/docs/budget-protocol.md">Method</a> &nbsp; <a href="https://github.com/Abhijeet01khot/retail-stockout-risk-inventory-analytics/blob/main/output/pdf/StockSight-Case-Study.pdf">Case study</a></div></footer>
+</body></html>
