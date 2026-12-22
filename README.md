@@ -4,10 +4,13 @@
 
 **Which five products should a grocery store check at noon?**
 
-On a later week of data, **LightGBM identified 14,187 afternoon stockouts
-in 31,382 checks**. That is 3,427 more hits than the strongest simple rule
-at the same workload. Precision was 45.21% and recall was 22.39%. The
-experiment measures identification. A store trial would be needed to measure prevention.
+In a historical replay of June 26 to July 2, 2024, **LightGBM identified
+14,187 afternoon stockouts in 31,382 simulated checks**. That is 3,427 more
+than the 28-day history rule at the same workload across 898 stores.
+Precision was 45.21% and recall was 22.39%. A store trial would be needed
+to measure prevention.
+
+[**Take the 90-second tour**](docs/quick-tour.md) to see when a fifth check pays for itself.
 
 ![Weekly precision comparison](reports/phase8/precision.png)
 
